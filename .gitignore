@@ -1,0 +1,12 @@
+# Never commit model weights, logs, generated outputs, or venvs
+models/
+outputs/
+logs/
+ComfyUI/
+.venv/
+__pycache__/
+*.gguf
+*.safetensors
+*.zip
+*.jsonl
+.env
