@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Lorapok Portable AI Studio — Offline, Uncensored, Everywhere</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f5f5f7;
+      --muted: #9898a3;
+      --accent: #4ce3c8;
+      --violet: #b57bff;
+      --grad: linear-gradient(135deg, #f5f5f7 0%, #c8c8d2 100%);
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-inline-size: 1120px; margin-inline: auto; padding-inline: clamp(1.2rem, 4vw, 2.5rem); }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10, 10, 12, 0.82);
+      backdrop-filter: blur(18px);
+      border-block-end: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      block-size: 68px; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
+    .spark {
+      inline-size: 22px; block-size: 22px;
+      background: linear-gradient(135deg, #6ea8fe, #b57bff, #4ce3c8);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      min-block-size: 42px; padding: 0 1.15rem;
+      border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      transition: transform 0.2s var(--spring), border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.4); }
+    .btn-primary { background: var(--grad); color: #0a0a0c; border-color: transparent; }
+
+    .hero { padding: clamp(4.5rem, 10vw, 7.5rem) 0 clamp(3rem, 7vw, 5rem); text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      font-size: 0.78rem; color: var(--muted); margin-block-end: 1.5rem;
+    }
+    .dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    h1 {
+      font-size: clamp(2.4rem, 6.2vw, 4.4rem);
+      font-weight: 700; letter-spacing: -0.045em; line-height: 1.05;
+      max-inline-size: 16ch; margin-inline: auto;
+      background: linear-gradient(180deg, #ffffff 30%, #8f8f9c 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-inline-size: 56ch; margin: 1.35rem auto 2.1rem;
+      color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+    .cta-row { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; padding-block: 2rem 4rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.45rem;
+      transition: transform 0.25s var(--spring), border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .card-num { font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; }
+    .card h3 { font-size: 1.08rem; margin: 0.45rem 0 0.4rem; letter-spacing: -0.02em; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    .specs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; border-block: 1px solid var(--border); padding-block: 2.2rem; margin-block-end: 3.5rem;
+      text-align: center;
+    }
+    .specs strong { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
+    .specs span { font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2.2rem; color: var(--muted); font-size: 0.84rem;
+    }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    @media (max-width: 680px) { .nav-links a:not(.btn) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="spark"></span>Lorapok Portable AI</div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="https://github.com/Lorapok/lorapok-portable-ai-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="/" class="btn btn-primary">Launch Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill"><span class="dot"></span>Open Source · MIT License · Zero External Dependencies</div>
+      <h1>Your entire AI studio on a 16GB pendrive.</h1>
+      <p>Run uncensored local chat, streaming responses, voice dictation, agentic tools, and SD 1.5 image generation offline on Linux, macOS, Windows, and Android — or connect a Colab GPU tunnel in one paste.</p>
+      <div class="cta-row">
+        <a href="/" class="btn btn-primary">Open Live Studio</a>
+        <a href="https://github.com/Lorapok/lorapok-portable-ai-studio" class="btn" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </section>
+
+    <section class="specs" id="models">
+      <div><strong>4.6 GB</strong><span>Dolphin 2.9 Llama 3 8B (Local)</span></div>
+      <div><strong>2.0 GB</strong><span>Realistic Vision V5.1 (SD 1.5)</span></div>
+      <div><strong>938 MB</strong><span>Wan 2.1 T2V 1.3B (Video)</span></div>
+      <div><strong>8 Themes</strong><span>Inspora-Inspired Curated UI</span></div>
+    </section>
+
+    <section class="grid" id="features">
+      <article class="card">
+        <div class="card-num">01 · PRIVATE</div>
+        <h3>100% Local &amp; Uncensored</h3>
+        <p>No cloud tracking, no telemetry, no moderation layer. Threads live in browser <code>localStorage</code> and logs stay on your drive.</p>
+      </article>
+      <article class="card">
+        <div class="card-num">02 · PORTABLE</div>
+        <h3>Cross-OS exFAT USB</h3>
+        <p>One-command setup scripts for Linux, macOS, Windows, Android Termux, and Google Colab T4 GPU with Cloudflare Tunnel.</p>
+      </article>
+      <article class="card">
+        <div class="card-num">03 · DESIGN</div>
+        <h3>8 Curated Themes + Jarvis UI</h3>
+        <p>Obsidian, Gallery Paper, Graphite, Bio, Espresso, Nordic, Terminal, and Velvet with Arc-Reactor send &amp; animated pop-up notifications.</p>
+      </article>
+      <article class="card">
+        <div class="card-num">04 · MULTIMODAL</div>
+        <h3>8 Modes + Media Gallery</h3>
+        <p>Chat, Ask, Steer, Drive, KeepTrack, Agentic tools with Approve/Deny gates, Image Gen, Video Gen, Voice Input, and Read-Aloud.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <span>&copy; 2026 Lorapok Labs · Open Source under MIT</span>
+      <span><a href="https://github.com/Lorapok/lorapok-portable-ai-studio" target="_blank" rel="noopener">GitHub</a> · <a href="/">Studio App</a></span>
+    </div>
+  </footer>
+</body>
+</html>

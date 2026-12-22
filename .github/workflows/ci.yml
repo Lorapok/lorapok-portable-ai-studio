@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Python syntax
+        run: python3 -m py_compile server.py
+
+      - name: Check shell script syntax
+        run: bash -n start.sh setup/setup_linux_mac.sh setup/setup_android_termux.sh
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool setup/colab_comfyui.ipynb > /dev/null
+
+      - name: Validate inline JS syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const m = html.match(/<script>([\s\S]*?)<\/script>/);
+            if (!m) throw new Error("Missing <script> tag in index.html");
+            new Function(m[1]);
+            console.log("index.html JS OK (" + m[1].length + " bytes)");
+          '

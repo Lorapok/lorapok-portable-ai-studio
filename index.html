@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#06080f" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306080f'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%234ce3c8' stroke-width='3' stroke-opacity='0.65'/%3E%3Cpath d='M50 14 L58 42 L86 50 L58 58 L50 86 L42 58 L14 50 L42 42 Z' fill='%23b57bff'/%3E%3C/svg%3E" />
+  <script src="vendor/gsap.min.js" defer></script>
   <title>Lorapok AI Studio — Portable</title>
   <style>
     /* Inspora-inspired Curated Theme System (default: Obsidian Editorial) */
@@ -1230,6 +1231,89 @@
 
     /* Pop-Up Animated Notification Stack (Top-Right) */
     /* Step 2: Media Gallery Grid */
+    /* Step 3: Ctrl+K Command Palette (kinetic uiarc/transitions.dev style) */
+    /* 3D Cartoon Animated Doodle Mascot & Prompt Templates (Step 4) */
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
+    .hero-copy { flex: 1 1 320px; display: flex; flex-direction: column; gap: 0.85rem; }
+    .mascot-stage {
+      position: relative;
+      inline-size: 132px; block-size: 132px;
+      flex-shrink: 0;
+      display: grid; place-items: center;
+      perspective: 600px;
+    }
+    .mascot-shadow {
+      position: absolute; inset-block-end: 6px;
+      inline-size: 72px; block-size: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.45), transparent 72%);
+      animation: mascotShadow 3.4s ease-in-out infinite;
+    }
+    .mascot-svg {
+      inline-size: 118px; block-size: 118px;
+      filter: drop-shadow(0 14px 24px rgba(0,0,0,0.35));
+      animation: mascotFloat 3.4s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring);
+    }
+    .mascot-svg:hover { transform: scale(1.1) rotate(-4deg); }
+    .shell.busy .mascot-svg { animation: mascotBounce 0.65s ease-in-out infinite; }
+    .mascot-eye { transform-origin: center; animation: mascotBlink 4.2s infinite; }
+    .mascot-hand { transform-origin: 96px 66px; animation: mascotWave 2.6s ease-in-out infinite; }
+    .mascot-ring { transform-origin: 60px 60px; animation: jarvisSpin 8s linear infinite; }
+    @keyframes mascotFloat { 0%,100%{ transform: translateY(0) rotate(-1.5deg); } 50%{ transform: translateY(-10px) rotate(1.5deg); } }
+    @keyframes mascotBounce { 0%,100%{ transform: translateY(0) scale(1); } 50%{ transform: translateY(-12px) scale(1.06); } }
+    @keyframes mascotShadow { 0%,100%{ transform: scaleX(1); opacity: 0.55; } 50%{ transform: scaleX(0.76); opacity: 0.28; } }
+    @keyframes mascotBlink { 0%,92%,100%{ transform: scaleY(1); } 95%{ transform: scaleY(0.12); } }
+    @keyframes mascotWave { 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(-18deg); } }
+
+    .preset-strip {
+      display: flex; align-items: center; gap: 0.42rem;
+      overflow-x: auto; padding-block-end: 0.45rem;
+      scrollbar-width: none;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+    .preset-chip {
+      flex-shrink: 0;
+      min-block-size: 30px; padding: 0 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-glass);
+      color: var(--text-secondary);
+      font-size: 0.75rem; font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.14s var(--spring), background 0.18s ease;
+    }
+    .preset-chip:hover { color: var(--text); border-color: var(--border-active); background: var(--grad-soft); transform: translateY(-1px); }
+    .cmdk-dialog {
+      inline-size: min(92vw, 560px);
+      padding: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    }
+    .cmdk-search {
+      display: flex; align-items: center; gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-block-end: 1px solid var(--border);
+    }
+    .cmdk-search input {
+      flex: 1; border: none; background: transparent;
+      color: var(--text); font-size: 0.96rem; min-block-size: 32px; padding: 0;
+    }
+    .cmdk-search input:focus { outline: none; }
+    .cmdk-list { max-block-size: 340px; overflow-y: auto; padding: 0.45rem; display: flex; flex-direction: column; gap: 2px; }
+    .cmdk-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.62rem 0.8rem; border-radius: 10px;
+      border: none; background: transparent; color: var(--text-secondary);
+      font-size: 0.86rem; cursor: pointer; text-align: start;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.14s var(--spring);
+    }
+    .cmdk-item:hover, .cmdk-item.active { background: var(--grad-soft); color: var(--text); transform: translateX(2px); }
+    .cmdk-item small { color: var(--muted); font-size: 0.73rem; }
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -1380,6 +1464,10 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
             <span class="hide-sm" id="themeLabel">Obsidian</span>
           </button>
+          <button class="pill-btn" id="cmdkBtn" title="Command Palette (Ctrl+K)" aria-label="Open command palette">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="hide-sm">Ctrl+K</span>
+          </button>
           <button class="icon-btn" id="galleryBtn" title="Saved images & videos gallery" aria-label="Open media gallery">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           </button>
@@ -1424,12 +1512,65 @@
       <main id="chat">
         <div class="stream-inner" id="stream">
           <div class="hero" id="hero">
-            <div class="hero-badge">
-              <span class="dot"></span>
-              LOCAL · UNCENSORED · DOLPHIN 2.9 8B
+            <div class="hero-top">
+              <div class="hero-copy">
+                <div class="hero-badge">
+                  <span class="dot"></span>
+                  LOCAL · UNCENSORED · DOLPHIN 2.9 8B
+                </div>
+                <h1 id="heroGreeting">Hello, Maizied</h1>
+                <p>Your private, offline portable AI studio powered by your 16GB <code>TRANSCEND</code> USB drive or remote Colab GPU tunnel. Choose a mode below or start typing.</p>
+              </div>
+              <div class="mascot-stage" title="Click me!" id="mascotStage">
+                <div class="mascot-shadow"></div>
+                <svg class="mascot-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Animated 3D AI doodle mascot">
+                  <defs>
+                    <radialGradient id="bodyGrad" cx="35%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#a5f3fc"/>
+                      <stop offset="48%" stop-color="#818cf8"/>
+                      <stop offset="100%" stop-color="#312e81"/>
+                    </radialGradient>
+                    <radialGradient id="visorGrad" cx="50%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#1e293b"/>
+                      <stop offset="100%" stop-color="#020617"/>
+                    </radialGradient>
+                    <radialGradient id="specGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+                      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Orbital halo ring -->
+                  <g class="mascot-ring">
+                    <ellipse cx="60" cy="60" rx="52" ry="16" stroke="url(#bodyGrad)" stroke-width="2.2" stroke-dasharray="10 6" opacity="0.7" transform="rotate(-18 60 60)"/>
+                    <circle cx="109" cy="44" r="4" fill="#4ce3c8"/>
+                  </g>
+                  <!-- Antenna -->
+                  <line x1="60" y1="22" x2="60" y2="10" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="60" cy="8" r="5" fill="#4ce3c8"/>
+                  <!-- Waving 3D hand -->
+                  <g class="mascot-hand">
+                    <ellipse cx="100" cy="66" rx="9" ry="7" fill="url(#bodyGrad)" transform="rotate(-20 100 66)"/>
+                  </g>
+                  <!-- Left ear pod -->
+                  <rect x="16" y="49" width="9" height="22" rx="4.5" fill="#4ce3c8"/>
+                  <!-- Right ear pod -->
+                  <rect x="95" y="49" width="9" height="22" rx="4.5" fill="#b57bff"/>
+                  <!-- Main 3D rounded doodle head/body -->
+                  <rect x="24" y="22" width="72" height="72" rx="32" fill="url(#bodyGrad)"/>
+                  <!-- Glossy 3D highlight -->
+                  <ellipse cx="46" cy="36" rx="18" ry="8" fill="url(#specGrad)" transform="rotate(-16 46 36)"/>
+                  <!-- Dark glass visor -->
+                  <rect x="34" y="42" width="52" height="32" rx="14" fill="url(#visorGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                  <!-- Blinking glowing eyes -->
+                  <g class="mascot-eye">
+                    <rect x="46" y="51" width="9" height="12" rx="4.5" fill="#4ce3c8"/>
+                    <rect x="65" y="51" width="9" height="12" rx="4.5" fill="#4ce3c8"/>
+                  </g>
+                  <!-- Cute smile -->
+                  <path d="M52 67 Q60 72 68 67" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
             </div>
-            <h1 id="heroGreeting">Hello, Maizied</h1>
-            <p>Your private, offline portable AI studio powered by your 16GB <code>TRANSCEND</code> USB drive or remote Colab GPU tunnel. Choose a mode below or start typing.</p>
             <div class="quick-grid">
               <button class="quick-card" data-prompt="Introduce yourself and confirm you are running locally." data-setmode="chat">
                 <div class="qc-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><strong>Chat Mode</strong></div>
@@ -1470,6 +1611,14 @@
 
       <div class="composer-wrap">
         <div class="composer-inner">
+          <div class="preset-strip" id="presetStrip" aria-label="Prompt templates">
+            <button class="preset-chip" data-preset="Explain this simply in 3 bullet points:" data-pmode="ask">Quick Summary</button>
+            <button class="preset-chip" data-preset="Write a clean Python script that " data-pmode="chat">Python Script</button>
+            <button class="preset-chip" data-preset="Give me exact Linux CLI commands to " data-pmode="ask">Linux Ops</button>
+            <button class="preset-chip" data-preset="Review this code for bugs and performance:" data-pmode="chat">Code Review</button>
+            <button class="preset-chip" data-preset="Cinematic neon night street, wet reflections, 35mm film, ultra detailed" data-pmode="image">SD Photo Prompt</button>
+            <button class="preset-chip" data-preset="List the files in this workspace using list_dir." data-pmode="agent">Workspace List</button>
+          </div>
           <div class="composer">
             <textarea id="input" rows="1" placeholder="Ask Dolphin anything..." aria-label="Chat message input"></textarea>
             <button class="mic-btn" id="micBtn" aria-label="Voice input" title="Dictate message (Web Speech)">
@@ -1640,6 +1789,16 @@
         <li><strong>Video Disabled on Android:</strong> Intentional safety guard to prevent mobile browser crashes.</li>
       </ul>
     </div>
+  </dialog>
+
+  <!-- Step 3: Command Palette (Ctrl+K) -->
+  <dialog id="cmdkDialog" class="cmdk-dialog">
+    <div class="cmdk-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Type a command, mode, or theme…" aria-label="Command palette search" />
+      <span class="kbd">Esc</span>
+    </div>
+    <div id="cmdkList" class="cmdk-list"></div>
   </dialog>
 
   <!-- Media Gallery Dialog -->
@@ -2295,6 +2454,13 @@
           dl.href = data.url; dl.download = data.file || "output"; dl.className = "media-link";
           dl.textContent = `Download ${data.file || "file"}`;
           col.appendChild(dl);
+          if (currentMode === "video") {
+            const mp = document.createElement("a");
+            mp.href = "https://media.lorapok.tech/"; mp.target = "_blank"; mp.rel = "noopener";
+            mp.className = "media-link"; mp.style.marginInlineStart = "0.9rem";
+            mp.textContent = "Open in Lorapok Media Player";
+            col.appendChild(mp);
+          }
         } catch (err) {
           bubble.classList.add("error-bubble");
           bubble.textContent = err.message;
@@ -2614,6 +2780,76 @@
     });
     document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
 
+    // Step 5: Optional offline GSAP entrance choreography
+    window.addEventListener("load", () => {
+      if (window.gsap) {
+        gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: 0.65, stagger: 0.08, ease: "power3.out", clearProps: "all" });
+        gsap.from("#mascotStage", { scale: 0.78, opacity: 0, duration: 0.8, ease: "back.out(1.6)", clearProps: "all" });
+        gsap.from(".quick-card", { y: 18, opacity: 0, duration: 0.55, stagger: 0.045, ease: "power2.out", clearProps: "all" });
+      }
+    });
+
+    // Step 4: Mascot interaction + Prompt Template chips
+    document.getElementById("mascotStage")?.addEventListener("click", () => {
+      showToast(`Hey ${getUserName()}! Ready when you are.`, "info", getAiName(), 2800);
+    });
+    document.getElementById("presetStrip")?.addEventListener("click", (e) => {
+      const chip = e.target.closest(".preset-chip");
+      if (!chip) return;
+      if (chip.dataset.pmode) setMode(chip.dataset.pmode);
+      inputEl.value = chip.dataset.preset || "";
+      inputEl.focus();
+      inputEl.dispatchEvent(new Event("input"));
+      showToast(`Template loaded: ${chip.textContent}`, "info", "Prompt Preset", 2200);
+    });
+
+    // Step 3: Ctrl+K Command Palette
+    const cmdkDialog = document.getElementById("cmdkDialog");
+    const cmdkInput = document.getElementById("cmdkInput");
+    const cmdkList = document.getElementById("cmdkList");
+    const CMDK_COMMANDS = [
+      { label: "New Chat", group: "Chat", run: () => startNewChat() },
+      { label: "Open Media Gallery", group: "Tools", run: () => openGallery() },
+      { label: "Open Helpline & Guidelines", group: "Tools", run: () => openHelpline("start") },
+      { label: "Open Settings & Profile", group: "Tools", run: () => openSettings() },
+      { label: "Export Chat as Markdown", group: "Export", run: () => exportCurrent("md") },
+      { label: "Export Chat as JSON", group: "Export", run: () => exportCurrent("json") },
+      ...Object.keys(MODE_META).map(m => ({ label: `Mode: ${MODE_META[m].label}`, group: "Mode", run: () => setMode(m) })),
+      ...THEME_ORDER.map(t => ({ label: `Theme: ${THEME_NAMES[t]}`, group: "Theme", run: () => { applyTheme(t); showToast(`Theme: ${THEME_NAMES[t]}`, "info", "Theme"); } }))
+    ];
+    function renderCmdk(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const hits = CMDK_COMMANDS.filter(c => !q || c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+      cmdkList.innerHTML = "";
+      hits.forEach((cmd, idx) => {
+        const b = document.createElement("button");
+        b.className = `cmdk-item ${idx === 0 ? "active" : ""}`;
+        b.innerHTML = `<span>${escapeHtml(cmd.label)}</span><small>${escapeHtml(cmd.group)}</small>`;
+        b.addEventListener("click", () => { cmdkDialog.close(); cmd.run(); });
+        cmdkList.appendChild(b);
+      });
+    }
+    function openCmdk() {
+      cmdkInput.value = "";
+      renderCmdk("");
+      cmdkDialog.showModal();
+      setTimeout(() => cmdkInput.focus(), 40);
+    }
+    document.getElementById("cmdkBtn").addEventListener("click", openCmdk);
+    cmdkInput.addEventListener("input", () => renderCmdk(cmdkInput.value));
+    cmdkInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        cmdkList.querySelector(".cmdk-item")?.click();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (cmdkDialog.open) cmdkDialog.close(); else openCmdk();
+      }
+    });
+
     // Step 2: Media Gallery Drawer
     const galleryDialog = document.getElementById("galleryDialog");
     const galleryBody = document.getElementById("galleryBody");
@@ -2641,7 +2877,7 @@
           media.addEventListener("click", () => window.open(it.url, "_blank"));
           const cap = document.createElement("div");
           cap.className = "gallery-cap";
-          cap.innerHTML = `<span title="${escapeHtml(name)}">${escapeHtml(name)}</span><a href="${escapeHtml(it.url)}" download="${escapeHtml(name)}">Save</a>`;
+          cap.innerHTML = `<span title="${escapeHtml(name)}">${escapeHtml(name)}</span><a href="${escapeHtml(it.url)}" download="${escapeHtml(name)}">Save</a>${it.kind === "video" ? '<a href="https://media.lorapok.tech/" target="_blank" rel="noopener">Player</a>' : ""}`;
           card.append(media, cap);
           galleryBody.appendChild(card);
         }

@@ -1,0 +1,16 @@
+name: Bug Report
+description: Report a problem with Lorapok Portable AI Studio
+body:
+  - type: input
+    id: os
+    attributes:
+      label: OS / Device
+      placeholder: Ubuntu 24.04, Windows 11, macOS, Android Termux
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+    validations:
+      required: true
